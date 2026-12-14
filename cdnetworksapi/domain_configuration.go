@@ -420,7 +420,7 @@ func (c *Client) UpdateRedirectConfig(domainId string, request UpdateRedirectCon
 ////////////////////////////////////////////////////////////////////////////////
 
 type HeaderModifyRule struct {
-	DataId            *int64  `json:"data-id,omitempty" xml:"data-id,omitempty"`
+	DataId            *int64  `json:"data-id,omitempty" xml:"data-id,omitempty" hash:"ignore"`
 	PathPattern       *string `json:"path-pattern,omitempty" xml:"path-pattern,omitempty"`
 	ExceptPathPattern *string `json:"except-path-pattern,omitempty" xml:"except-path-pattern,omitempty"`
 	CustomPattern     *string `json:"custom-pattern,omitempty" xml:"custom-pattern,omitempty"`
@@ -436,6 +436,7 @@ type HeaderModifyRule struct {
 	HeaderName        *string `json:"header-name,omitempty" xml:"header-name,omitempty"`
 	HeaderValue       *string `json:"header-value,omitempty" xml:"header-value,omitempty"`
 	Override          *bool   `json:"override,omitempty" xml:"override,omitempty"`
+	Priority          *int64  `json:"priority,omitempty" xml:"priority,omitempty"`
 }
 
 // QueryHttpConfig 查询http头配置接口
@@ -573,9 +574,16 @@ func (c *Client) UpdateControlConfig(domainId string, request UpdateControlConfi
 
 type CompressionSetting struct {
 	CompressionEnabled *bool     `json:"compression-enabled,omitempty" xml:"compression-enabled,omitempty"`
-	PathPattern        *string   `json:"path-pattern,omitempty" xml:"path-pattern,omitempty"`
+	BrTypes            *bool     `json:"br-types,omitempty" xml:"br-types,omitempty"`
 	IgnoreLetterCase   *bool     `json:"ignore-letter-case,omitempty" xml:"ignore-letter-case,omitempty"`
-	FileTypes          []*string `json:"file-types,omitempty" xml:"file-types>file-type,omitempty"`
+	PathPattern        *string   `json:"path-pattern,omitempty" xml:"path-pattern,omitempty"`
+	CustomPattern      *string   `json:"custom-pattern,omitempty" xml:"custom-pattern,omitempty"`
+	Directory          *string   `json:"directory,omitempty" xml:"directory,omitempty"`
+	SpecifyUrlPattern  *string   `json:"specify-url-pattern,omitempty" xml:"specify-url-pattern,omitempty"`
+	FileTypes          *[]string `json:"file-types,omitempty" xml:"file-types>file-type,omitempty"`
+	FileTypeOthers     *[]string `json:"file-type-others,omitempty" xml:"file-type-others>file-type-other,omitempty"`
+	CustomFileTypes    *[]string `json:"custom-file-types,omitempty" xml:"custom-file-types>custom-file-type,omitempty"`
+	UriFileTypes       *[]string `json:"uri-file-types,omitempty" xml:"uri-file-types>uri-file-type,omitempty"`
 }
 
 // QueryCompressionConfig 查询压缩响应配置
